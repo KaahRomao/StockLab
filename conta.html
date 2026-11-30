@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha conta | StockLab</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/acesso.css">
+  <script defer src="/acesso.js"></script>
+</head>
+<body data-page="account" class="account-page">
+  <header class="account-header">
+    <a class="access-brand" href="/" aria-label="StockLab, início"><span class="brand-icon" aria-hidden="true">S<span class="brand-dot">.</span></span> StockLab</a>
+    <nav class="session-nav" aria-label="Menu da conta">
+      <a class="session-link" id="stock-link" href="/" hidden>Voltar ao estoque</a>
+      <span class="session-role" data-session-role></span>
+      <button class="button ghost session-logout" type="button" data-logout>Sair</button>
+    </nav>
+  </header>
+  <main class="account-content">
+    <h1>Minha conta</h1>
+    <p id="account-message" class="form-feedback" role="status" aria-live="polite"></p>
+    <div class="account-grid" id="account-sections" hidden>
+      <section class="access-card">
+        <h2>Perfil</h2>
+        <form id="profile-form" method="post" class="access-form">
+          <div class="profile-photo-row">
+            <div class="profile-avatar" aria-hidden="true">
+              <img id="profile-photo-preview" alt="" hidden>
+              <span id="profile-initials"></span>
+            </div>
+            <div class="profile-photo-controls">
+              <label for="profile-photo">Foto de perfil</label>
+              <input id="profile-photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint">
+              <small id="photo-hint">JPG, PNG ou WebP até 512 KB.</small>
+              <button class="text-button photo-remove" id="remove-photo" type="button" hidden>Remover foto</button>
+            </div>
+          </div>
+          <label for="profile-name">Nome</label>
+          <input id="profile-name" autocomplete="name" maxlength="70" required>
+          <label for="profile-email">E-mail de acesso</label>
+          <input id="profile-email" type="email" readonly>
+          <div id="profile-message" class="form-feedback" role="status" aria-live="polite"></div>
+          <button class="button primary" type="submit">Salvar perfil</button>
+        </form>
+      </section>
+      <section class="access-card">
+        <h2>Alterar senha</h2>
+        <form id="password-form" method="post" class="access-form">
+          <label for="current-password">Senha atual</label>
+          <input id="current-password" type="password" autocomplete="current-password" maxlength="128" required>
+          <label for="new-password">Nova senha</label>
+          <input id="new-password" type="password" autocomplete="new-password" minlength="12" maxlength="128" aria-describedby="password-hint" required>
+          <small id="password-hint">Use pelo menos 12 caracteres.</small>
+          <label for="confirm-password">Confirmar nova senha</label>
+          <input id="confirm-password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+          <div id="password-message" class="form-feedback" role="status" aria-live="polite"></div>
+          <button class="button primary" type="submit">Alterar senha</button>
+        </form>
+      </section>
+    </div>
+    <section class="access-card admin-accounts" id="admin-section" hidden>
+      <h2>Contas cadastradas</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Perfil</th></tr></thead>
+          <tbody id="admin-accounts"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

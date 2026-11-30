@@ -6,9 +6,15 @@
   <meta name="color-scheme" content="light">
   <title>StockLab | Painel de estoque</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="acesso.css">
+  <script defer src="acesso.js"></script>
   <script defer src="app.js"></script>
 </head>
-<body>
+<body data-page="stock">
+  <main class="access-card local-start" id="local-start" hidden>
+    <h1>Inicie o StockLab</h1>
+    <p>No terminal da pasta do projeto, rode <code>npm start</code> e depois acesse <a href="http://localhost:3000">http://localhost:3000</a>.</p>
+  </main>
   <div class="layout">
     <aside class="sidebar">
       <div class="brand"><span class="brand-icon">S<span class="brand-dot">.</span></span><div><strong>StockLab</strong><small>Gestão simplificada</small></div></div>
@@ -22,7 +28,11 @@
       <div class="sidebar-bottom"><div class="mini-pulse"></div><div><strong>Ambiente local</strong><small>Dados neste navegador</small></div></div>
     </aside>
     <div class="page">
-      <header class="topbar"><div class="breadcrumbs">Workspace <span>/</span> <strong id="crumb">Visão geral</strong></div><div class="top-right"><span class="pill demo">● Demonstração</span><span class="avatar">SL</span></div></header>
+      <header class="topbar"><div class="breadcrumbs">Workspace <span>/</span> <strong id="crumb">Visão geral</strong></div><nav class="top-right session-nav" aria-label="Menu da conta">
+        <a class="session-link stock-account" href="/conta"><span class="avatar" data-account-avatar aria-hidden="true">SL</span> Minha conta</a>
+        <span class="session-role" data-session-role></span>
+        <button class="button ghost session-logout" type="button" data-logout>Sair</button>
+        </nav></header>
       <main class="main">
         <section class="hero"><div><div class="eyebrow">SISTEMA DE GESTÃO · VERSÃO 1.5</div><h1 id="page-title">Visão geral do estoque</h1><p id="page-description">Acompanhe os produtos, o saldo disponível e as últimas movimentações.</p></div><div class="hero-actions"><button class="button ghost" id="reset-btn" title="Voltar aos dados iniciais">↻ Restaurar dados</button><button class="button primary" id="add-btn">＋ Novo produto</button></div></section>
         <div id="toast" class="toast" role="status" aria-live="polite"></div>

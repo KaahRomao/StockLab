@@ -1,6 +1,7 @@
 /* StockLab v1.5 - cenário fictício para continuidade de projeto. */
 (() => {
   'use strict';
+  if (location.protocol === 'file:') return;
   const KEY = 'stocklab.demo.v14';
   const defaultMinimumStock = 5;
   const orderStatuses = {

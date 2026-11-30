@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | StockLab</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/acesso.css">
+  <script defer src="/acesso.js"></script>
+</head>
+<body data-page="login" class="login-page">
+  <main class="login-content">
+    <div class="access-brand"><span class="brand-icon" aria-hidden="true">S<span class="brand-dot">.</span></span> StockLab</div>
+    <section class="access-card">
+      <h1>Entrar no StockLab</h1>
+      <p class="access-intro">Use o e-mail e a senha da sua conta.</p>
+      <form id="login-form" method="post" class="access-form">
+        <label for="login-email">E-mail</label>
+        <input id="login-email" type="email" autocomplete="username" maxlength="254" required>
+        <label for="login-password">Senha</label>
+        <input id="login-password" type="password" autocomplete="current-password" maxlength="128" required>
+        <div id="login-message" class="form-feedback" role="status" aria-live="polite"></div>
+        <button class="button primary" type="submit">Entrar</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
