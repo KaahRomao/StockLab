@@ -26,7 +26,8 @@ local da origem que está aberta no navegador. Se a versão anterior foi aberta
 como arquivo ou em outra porta, os dados daquela origem permanecem lá.
 Se houver uma instalação com HTTPS, informe o endereço público em
 STOCKLAB_ORIGIN para habilitar cookies Secure e validar a origem das requisições.
-O servidor usa a porta 3000 por padrão. PORT e HOST podem ser configurados.
+O servidor usa 127.0.0.1:3000 por padrão. Configure STOCKLAB_HOST e PORT
+para escolher outro endereço ou porta.
 
 TESTES
 Rode npm test para verificar os fluxos de sessão, permissões e conta.

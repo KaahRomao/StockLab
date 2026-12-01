@@ -216,7 +216,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const accounts = openAccounts();
   const server = createStockLabServer({ accounts });
   const port = Number(process.env.PORT || 3000);
-  const host = process.env.HOST || '127.0.0.1';
-  server.listen(port, host, () => console.log(`StockLab em http://${host}:${port}`));
+  const host = process.env.STOCKLAB_HOST || '127.0.0.1';
+  server.listen(port, host, () => {
+    const address = server.address();
+    const displayHost = address.family === 'IPv6' ? `[${address.address}]` : address.address;
+    console.log(`StockLab em http://${displayHost}:${address.port}`);
+  });
   server.on('close', () => accounts.close());
 }
