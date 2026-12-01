@@ -1,26 +1,33 @@
-STOCKLAB - VERSAO 1.4 | SISTEMA FICTICIO PARA ANALISE DE PROJETO
+STOCKLAB 1.5.1 | DEMONSTRAÇÃO PARA PROJETOS DE SOFTWARE
 
-1) Extraia todo o arquivo ZIP para uma pasta no computador.
-2) Abra o arquivo index.html no navegador Google Chrome ou Microsoft Edge.
-3) Explore as paginas Visao geral, Produtos, Movimentacoes e Sobre o sistema.
-4) Caso precise reiniciar as informacoes, clique em "Restaurar dados".
-5) Os registros ficam apenas no navegador utilizado; nao ha servidor ou banco externo.
+COMO ABRIR NO VS CODE
+1. Abra a pasta do repositório e selecione Terminal > Novo Terminal.
+2. Use Node.js 22.13 ou mais recente. Não há dependências npm para instalar.
+3. Rode npm run contas:demo para criar uma conta de cada perfil. O comando
+   mostra o e-mail e gera uma senha inicial diferente para cada conta.
+4. Rode npm start e abra http://localhost:3000 no Chrome ou no Edge.
+5. Na tela de login, use uma das contas exibidas no passo 3.
 
-SOBRE O PROJETO
-O sistema foi recebido de uma empresa anterior. A equipe atual devera compreender
-as funcionalidades existentes e elaborar um PLANO DE EVOLUCAO DO SOFTWARE.
-O objetivo NAO e desenvolver casos de teste formais nesta atividade.
+PERFIS E CONTA
+- Cliente abre Minha conta e pode editar os próprios dados.
+- Funcionário abre o sistema de estoque e pode editar a própria conta.
+- Administrador abre o estoque e vê a lista de contas em Minha conta.
+- Para criar uma conta separada, use:
+  npm run conta -- email@exemplo.com cliente "Nome"
+  Os outros perfis do comando são funcionario e administrador.
+- Minha conta permite alterar o nome, trocar/remover a foto e trocar a senha.
+  A troca de senha encerra as sessões da conta e pede um novo login.
 
-ARQUIVOS
-index.html - estrutura da interface
-styles.css - aparencia das telas
-app.js - regras da aplicacao e armazenamento local
-Roteiro_Alunos_StockLab.pdf - orientacoes da atividade
+DADOS E AMBIENTE
+As contas e sessões ficam no SQLite em .stocklab/contas.sqlite. Guarde as
+senhas iniciais em local privado. A pasta .stocklab é ignorada pelo Git.
+Os produtos, movimentos e pedidos de demonstração continuam no armazenamento
+local da origem que está aberta no navegador. Se a versão anterior foi aberta
+como arquivo ou em outra porta, os dados daquela origem permanecem lá.
+Se houver uma instalação com HTTPS, informe o endereço público em
+STOCKLAB_ORIGIN para habilitar cookies Secure e validar a origem das requisições.
+O servidor usa 127.0.0.1:3000 por padrão. Configure STOCKLAB_HOST e PORT
+para escolher outro endereço ou porta.
 
-AMBIENTE
-Pode abrir diretamente no navegador, sem instalar Node, banco de dados ou Docker.
-Em navegadores que restringem armazenamento local em arquivos, a turma pode
-utilizar a extensao Live Server do VS Code ou um servidor local HTTP simples.
-
-AVISO
-Software demonstrativo, sem autenticacao e sem backend; nao usar para dados reais.
+TESTES
+Rode npm test para verificar os fluxos de sessão, permissões e conta.

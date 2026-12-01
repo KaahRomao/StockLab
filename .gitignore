@@ -1,0 +1,3 @@
+.stocklab/
+node_modules/
+.env
